@@ -1,0 +1,140 @@
+<mvc:View
+   controllerName="biblioteca.controller.Main"
+   xmlns="sap.m"
+   xmlns:mvc="sap.ui.core.mvc"
+   xmlns:core="sap.ui.core"
+   displayBlock="true">
+   <Page title="Biblioteca" class="paginaBiblioteca">
+      <content>
+         <Panel headerText="Autores"
+         class="sapUiResponsiveMargin"
+         width="auto">
+            <content>
+            <!-- Botón para crear un autor nuevo -->
+            <Button text="Nuevo Autor" press=".onCrearAuthor"/>
+               <Table items="{authors>/}" class="tablaBiblioteca">
+                  <columns>
+                     <Column><Text text="ID"/></Column>
+                     <Column><Text text="Nombre"/></Column>
+                     <Column><Text text="Apellido"/></Column>
+                     <Column><Text text="Acciones"/></Column>
+                     <Column><Text text=""/></Column>
+
+                  </columns>
+                  <items>
+                     <ColumnListItem>
+                        <cells>
+                           <Text text="{authors>ID}"/>
+                           <Text text="{authors>NAME}"/>
+                           <Text text="{authors>SURNAME}"/>
+                           <!-- Botón para eliminar ESTA fila específica -->
+                           <Button text="Eliminar" press=".onEliminarAuthor"/>
+                           <Button text="Editar" press=".onEditarAuthor"/>
+                        </cells>
+                     </ColumnListItem>
+                  </items>
+               </Table>
+            </content>
+         </Panel>
+         <Panel headerText="Géneros"
+         class="sapUiResponsiveMargin"
+         width="auto">
+            <content>
+            <!-- Botón para crear un genero nuevo -->
+            <Button text="Nuevo Género" press=".onCrearGenre"/>
+                <Table items="{genres>/}">
+                    <columns>
+                        <Column><Text text="ID"/> </Column>
+                          <Column><Text text="Género"/></Column>
+                          <Column><Text text="Acciones"/></Column>
+                          <Column><Text text=""/></Column>
+
+                    </columns>
+                    <items>
+                        <ColumnListItem >
+                            <cells>
+                                <Text text="{genres>ID}"/>
+                                
+                                <Text text="{genres>GENRE}"/>
+                                <!-- Botón para eliminar ESTA fila específica -->
+                               <Button text="Eliminar" press=".onEliminarGenre"/>
+                               <Button text="Editar" press=".onEditarGenre"/>
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </content>
+         </Panel>
+         <Panel headerText="Editoriales"
+         class="sapUiResponsiveMargin"
+         width="auto">
+            <content>
+            <!-- Botón para crear un Publisher nuevo -->
+            <Button text="Nueva Publisher" press=".onCrearPublisher"/>
+            <Table items="{publishers>/}">
+                    <columns>
+                        <Column ><Text text="ID"/> </Column>
+                        <Column ><Text text="Nombre"/></Column>
+                        <Column > <Text text="books ID"/> </Column>
+                        <Column><Text text="Acciones"/></Column>
+                        <Column><Text text=""/></Column>
+
+                    </columns>
+                    <items>
+                        <ColumnListItem >
+                            <cells>
+                                <Text text="{publishers>ID}"/>
+                                <Text text="{publishers>NAME}"/>
+                                <Text text="{publishers>BOOKSID}"/>
+                                <Button text="Eliminar" press=".onEliminarPublisher"/>
+                                <Button text="Editar" press=".onEditarPublisher"/>
+
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </content>
+         </Panel>
+         <Panel headerText="Libros"
+         class="sapUiResponsiveMargin"
+         width="auto">
+            <content>
+            <!-- Botón para crear un Publisher nuevo -->
+            <Button text="Nuevo Libro" press=".onCrearBook"/>
+               <Table items="{books>/}">
+                  <columns>
+                     <Column><Text text="ID"/></Column>
+                     <Column><Text text="Título"/></Column>
+                     <Column ><Text text="Rating"/></Column>
+                     <Column ><Text text="total pages"/></Column>
+                     <Column><Text text="published date"/></Column>
+                     <Column><Text text="Género ID"/></Column>
+                     <Column><Text text="Autor ID"/></Column>
+                     <Column><Text text="Acciones"/></Column>
+                     <Column><Text text=""/></Column>
+
+                  </columns>  
+                  <items>
+                     <ColumnListItem >
+                        <cells>
+                           <Text text="{books>ID}"/>
+                              <Text text="{books>TITLE}"/>
+                              <Text text="{books>RATING}"/>
+                              <Text text="{books>TOTAL_PAGES}"/>
+                              <Text text="{books>PUBLISHED_DATE}"/>
+                              <Text text="{books>GENRE_ID}"/>
+                              <Text text="{books>AUTHORS_ID}"/>
+                              <Button text="Eliminar" press=".onEliminarBook"/>
+                              <Button text="Editar" press=".onEditarBook"/>
+
+                        </cells>
+                     </ColumnListItem>
+                  </items>
+               </Table>
+            </content>
+         </Panel>
+      </content>
+   </Page>
+</mvc:View>

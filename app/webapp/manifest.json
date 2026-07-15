@@ -1,0 +1,115 @@
+{
+  "sap.app": {
+    "id": "biblioteca",
+    "type": "application",
+    "i18n": {
+      "bundleName": "biblioteca.i18n.i18n",
+      "supportedLocales": [""],
+      "fallbackLocale": ""
+    },
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.28.0",
+      "toolsId": "2c9b9a64-dcde-4a63-be76-4a2812b39227"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.150.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+  "i18n": {
+    "type": "sap.ui.model.resource.ResourceModel",
+    "settings": {
+      "bundleName": "biblioteca.i18n.i18n",
+      "supportedLocales": [""],
+      "fallbackLocale": ""
+    }
+  },
+  "authors": {
+    "type": "sap.ui.model.json.JSONModel"
+  },
+  "genres": {
+    "type": "sap.ui.model.json.JSONModel"
+  },
+  "publishers": {
+    "type": "sap.ui.model.json.JSONModel"
+  },
+  "books": {
+    "type": "sap.ui.model.json.JSONModel"
+  }
+},
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "biblioteca.view",
+        "async": true,
+        "viewPath": "biblioteca.view"
+      },
+      "routes": [
+        {
+          "name": "RouteMain",
+          "pattern": ":?query:",
+          "target": [
+            "TargetMain"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMain": {
+          "id": "Main",
+          "name": "Main"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "biblioteca.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
